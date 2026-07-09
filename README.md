@@ -107,8 +107,4 @@ python scripts/REMD/launch_replicas_persistent.py \
 
 For GPU runs, use `--platform CUDA` and optionally `--total-gpus N` on the launcher.
 
-## Provenance
 
-Source thesis repository: `C:\calvados-remd`
-Frozen thesis tag: `thesis-submission-2026-07-09`
-Source commit: `d12a90b`
