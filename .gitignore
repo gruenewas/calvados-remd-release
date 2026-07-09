@@ -1,0 +1,31 @@
+﻿__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Simulation outputs
+*.dcd
+*.chk
+*.xml
+*.log
+*.out
+*.err
+checkpoint.pdb
+top.pdb
+run.py
+bonds_*.txt
+equilibration_*.pdb
+equilibration_*.dcd
+remd_log.csv
+
+# Generated example/test simulation folders
+examples/*/*-test_*/
+tests/data/Y_W/
+tests/data/R_W/
+tests/data/E_D/
+tests/data/E_W/
+tests/data/E_R/
+tests/data/rrrrrr/
+tests/data/cres_test/
