@@ -8,9 +8,7 @@ cutoff_lj : 2.0
 cutoff_yu : 4.0
 
 softcore : False
-kappa : 0
-rsc : 0
-sc_mode : "rt2"
+sc_mode : "rt"
 rt : 0.5
 steps : 100000000
 wfreq : 100000

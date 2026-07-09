@@ -5,6 +5,7 @@ import pandas as pd
 from calvados.cfg import Config, Job, Components
 from calvados import sim
 import subprocess
+from pathlib import Path
 import numpy as np
 import mdtraj as md
 
@@ -74,7 +75,7 @@ def test_bonds(name,molecule_type):
     # PATH
     path = f'{cwd}/tests/data/{sysname:s}'
 
-    subprocess.run(f'mkdir -p {path}',shell=True)
+    Path(path).mkdir(parents=True, exist_ok=True)
 
     config.write(path,name='config.yaml')
 

@@ -156,32 +156,19 @@ class Sim:
 
         # init interactions
         if self.softcore:
-            if self.sc_mode == "kappa":
-                print(f"Using soft-core potentials in kappa mode with kappa = {self.kappa} and r_sc = {self.rsc} nm")
-                self.ah, self.yu = interactions.init_nonbonded_interactions_sc_kap(
+            if self.sc_mode != "rt":
+                raise ValueError(f"Unknown sc_mode: {self.sc_mode}. The only supported soft-core mode is 'rt'.")
+            if self.rt <= 0:
+                self.ah, self.yu = interactions.init_nonbonded_interactions(
                     self.eps_lj, self.cutoff_lj, self.eps_yu, self.k_yu,
-                    self.cutoff_yu, self.fixed_lambda, self.kappa, self.rsc
+                    self.cutoff_yu, self.fixed_lambda
                 )
-            elif "rt" in self.sc_mode:
-                if self.rt <= 0:
-                    self.ah, self.yu = interactions.init_nonbonded_interactions(
-                        self.eps_lj, self.cutoff_lj, self.eps_yu, self.k_yu,
-                        self.cutoff_yu, self.fixed_lambda
-                    )
-                elif self.sc_mode == "rt1":            
-                    print(f"Using soft-core potentials in rt1 mode with rt = {self.rt} nm")
-                    self.ah, self.yu = interactions.init_nonbonded_interactions_rt1(
-                        self.eps_lj, self.cutoff_lj, self.eps_yu, self.k_yu,
-                        self.cutoff_yu, self.fixed_lambda, self.rt
-                    )
-                elif self.sc_mode == "rt2":            
-                    print(f"Using soft-core potentials in rt2 mode with rt = {self.rt} * sig")
-                    self.ah, self.yu = interactions.init_nonbonded_interactions_rt2(
-                        self.eps_lj, self.cutoff_lj, self.eps_yu, self.k_yu,
-                        self.cutoff_yu, self.fixed_lambda, self.rt
-                    )
             else:
-                raise ValueError(f"Unknown sc_mode: {self.sc_mode}")
+                print(f"Using soft-core potentials in rt mode with rt = {self.rt} * sig")
+                self.ah, self.yu = interactions.init_nonbonded_interactions_rt(
+                    self.eps_lj, self.cutoff_lj, self.eps_yu, self.k_yu,
+                    self.cutoff_yu, self.fixed_lambda, self.rt
+                )
         else:
             self.ah, self.yu = interactions.init_nonbonded_interactions(
                 self.eps_lj, self.cutoff_lj, self.eps_yu, self.k_yu,
@@ -497,7 +484,7 @@ class Sim:
                 else:
                     self.cos.addParticle([sig*unit.nanometer, lam, 1])
         # Add Debye-Huckel
-        if self.softcore and "rt" in self.sc_mode and self.rt > 0:
+        if self.softcore and self.sc_mode == "rt" and self.rt > 0:
             for q,sig in zip(comp.qs,comp.sigmas):
                 self.yu.addParticle([q,sig*unit.nanometer])
         else:   
@@ -566,7 +553,10 @@ class Sim:
 
     def map_custom_restraints(self):
         """ Map input format for custom restraints to absolute bead number """
-        custom_restr = self.parse_custom_restraints(f"{self.path}/{self.fcustom_restraints}")
+        fcustom_restraints = Path(self.fcustom_restraints)
+        if not fcustom_restraints.is_absolute():
+            fcustom_restraints = Path(self.path) / fcustom_restraints
+        custom_restr = self.parse_custom_restraints(fcustom_restraints)
         total_beads = [0]
         for idx, comp in enumerate(self.components):
             comp.start_bead = total_beads[-1]

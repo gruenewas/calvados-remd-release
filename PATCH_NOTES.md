@@ -1,4 +1,4 @@
-﻿# Patch Notes
+# Patch Notes
 
 This release repository is a cleaned distribution of the patched CALVADOS thesis code.
 

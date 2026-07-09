@@ -9,7 +9,7 @@ from Bio import SeqIO
 parser = ArgumentParser()
 parser.add_argument('--name',nargs='?',required=False,type=str,default = "NUP98")
 parser.add_argument('--path',nargs = '?', required = False, type = str,default = "hremd-test_NUP98")
-parser.add_argument('rtladder',required = False, type = str,default = "0,0.75,0.79,0.81")
+parser.add_argument('--rtladder',required = False, type = str,default = "0,0.75,0.79,0.81")
 parser.add_argument('--temp',required = False, type = float,default = 270.15)
 parser.add_argument('--platform', required = False, default="CUDA")
 args = parser.parse_args()
@@ -56,7 +56,7 @@ for r in rts:
     slab_eq = True,
     steps_eq = int(5e3), 
     logfreq = N_exchange,
-    sc_mode = "rt2",
+    sc_mode = "rt",
     rt = r,
     softcore = True
     )
